@@ -26,12 +26,12 @@ public class DashboardController {
 
         @GetMapping("/today")
         public ResponseEntity<TodayDashboard> getTodayDashboard() {
-                return ResponseEntity.ok(buildTodayDashboard());
+                return ResponseEntity.ok(getTodayDashboardMock());
         }
 
         @GetMapping("/summary")
         public ResponseEntity<WeeklySummaryResponse> getWeeklySummary() {
-                return ResponseEntity.ok(buildWeeklySummary());
+                return ResponseEntity.ok(getWeeklySummaryMock());
         }
 
         @GetMapping("/deload-status")
@@ -48,7 +48,7 @@ public class DashboardController {
                                 5, 2, 45000.0, 7.2, 480, 12500));
         }
 
-        private TodayDashboard buildTodayDashboard() {
+        private TodayDashboard getTodayDashboardMock() {
                 List<ScheduleItem> items = List.of(
                                 new ScheduleItem(1L, "workout", "Push Day", LocalTime.of(9, 0), false,
                                                 "Chest, Shoulders, Triceps"),
@@ -64,7 +64,7 @@ public class DashboardController {
                                                 List.of("Bench Press", "Overhead Press", "Incline DB Press")));
         }
 
-        private WeeklySummaryResponse buildWeeklySummary() {
+        private WeeklySummaryResponse getWeeklySummaryMock() {
                 return new WeeklySummaryResponse(
                                 LocalDate.now().minusDays(6),
                                 LocalDate.now(),

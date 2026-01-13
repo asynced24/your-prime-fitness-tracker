@@ -17,10 +17,10 @@ public class CombatSessionController {
     private final List<CombatSession> sessionStore = new ArrayList<>();
 
     public CombatSessionController() {
-        loadSampleSessions();
+        initMockSessions();
     }
 
-    private void loadSampleSessions() {
+    private void initMockSessions() {
         sessionStore.add(createSession(1L, "Boxing", "Heavy Bag Work", LocalDate.now().minusDays(1),
                 45, 7, 6, 180));
         sessionStore.add(createSession(2L, "BJJ", "No-Gi Rolling", LocalDate.now().minusDays(3),

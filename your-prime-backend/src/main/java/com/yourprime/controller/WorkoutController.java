@@ -22,19 +22,19 @@ public class WorkoutController {
 
     public WorkoutController(LogWorkoutUseCase logWorkoutUseCase) {
         this.logWorkoutUseCase = logWorkoutUseCase;
-        loadSampleData();
+        initMockData();
     }
 
-    private void loadSampleData() {
-        Workout w1 = buildWorkout(1L, "Push Day", LocalDate.now(), true);
-        Workout w2 = buildWorkout(2L, "Pull Day", LocalDate.now().minusDays(1), true);
-        Workout w3 = buildWorkout(3L, "Leg Day", LocalDate.now().plusDays(1), false);
+    private void initMockData() {
+        Workout w1 = getWorkoutMock(1L, "Push Day", LocalDate.now(), true);
+        Workout w2 = getWorkoutMock(2L, "Pull Day", LocalDate.now().minusDays(1), true);
+        Workout w3 = getWorkoutMock(3L, "Leg Day", LocalDate.now().plusDays(1), false);
         workoutStore.add(w1);
         workoutStore.add(w2);
         workoutStore.add(w3);
     }
 
-    private Workout buildWorkout(Long id, String name, LocalDate date, boolean completed) {
+    private Workout getWorkoutMock(Long id, String name, LocalDate date, boolean completed) {
         Workout workout = new Workout();
         workout.setId(id);
         workout.setName(name);

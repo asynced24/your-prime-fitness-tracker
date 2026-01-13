@@ -2,7 +2,7 @@
 # Java / Spring Boot
 # =========================
 target/
-!.mvn/wrapper/maven-wrapper.jar
+.mvn/
 *.class
 *.jar
 *.war

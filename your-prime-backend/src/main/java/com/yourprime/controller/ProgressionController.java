@@ -21,25 +21,25 @@ public class ProgressionController {
 
     @GetMapping("/weekly")
     public ResponseEntity<WeeklyProgressionResponse> getWeeklyProgression() {
-        return ResponseEntity.ok(buildWeeklyProgression());
+        return ResponseEntity.ok(getWeeklyProgressionMock());
     }
 
     @GetMapping("/chart")
     public ResponseEntity<List<ProgressionChartData>> getProgressionChart(
             @RequestParam(defaultValue = "8") int weeks) {
-        return ResponseEntity.ok(generateChartData(weeks));
+        return ResponseEntity.ok(getChartDataMock(weeks));
     }
 
     @GetMapping("/volume")
     public ResponseEntity<List<VolumeChartData>> getVolumeChart(
             @RequestParam(defaultValue = "8") int weeks) {
-        return ResponseEntity.ok(generateVolumeData(weeks));
+        return ResponseEntity.ok(getVolumeDataMock(weeks));
     }
 
     @GetMapping("/rpe-trend")
     public ResponseEntity<List<RPETrendData>> getRpeTrend(
             @RequestParam(defaultValue = "8") int weeks) {
-        return ResponseEntity.ok(generateRpeTrend(weeks));
+        return ResponseEntity.ok(getRpeTrendMock(weeks));
     }
 
     @GetMapping("/summary")
@@ -48,7 +48,7 @@ public class ProgressionController {
                 45000.0, 42000.0, 7.1, 5.2, 3.5, false, true));
     }
 
-    private WeeklyProgressionResponse buildWeeklyProgression() {
+    private WeeklyProgressionResponse getWeeklyProgressionMock() {
         return new WeeklyProgressionResponse(
                 1, 2026,
                 LocalDate.now().minusDays(6),
@@ -58,7 +58,7 @@ public class ProgressionController {
                 48, 420, 5, 2, 480);
     }
 
-    private List<ProgressionChartData> generateChartData(int weeks) {
+    private List<ProgressionChartData> getChartDataMock(int weeks) {
         List<ProgressionChartData> data = new ArrayList<>();
         LocalDate now = LocalDate.now();
         double volume = 35000;
@@ -74,7 +74,7 @@ public class ProgressionController {
         return data;
     }
 
-    private List<VolumeChartData> generateVolumeData(int weeks) {
+    private List<VolumeChartData> getVolumeDataMock(int weeks) {
         List<VolumeChartData> data = new ArrayList<>();
         LocalDate now = LocalDate.now();
         for (int i = weeks - 1; i >= 0; i--) {
@@ -90,7 +90,7 @@ public class ProgressionController {
         return data;
     }
 
-    private List<RPETrendData> generateRpeTrend(int weeks) {
+    private List<RPETrendData> getRpeTrendMock(int weeks) {
         List<RPETrendData> data = new ArrayList<>();
         LocalDate now = LocalDate.now();
         for (int i = weeks - 1; i >= 0; i--) {
