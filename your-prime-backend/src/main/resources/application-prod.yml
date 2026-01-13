@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/yourprime}
+    username: ${DATABASE_USER:yourprime}
+    password: ${DATABASE_PASSWORD:yourprime}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    root: WARN
+    com.yourprime: INFO
+
+server:
+  port: ${PORT:8080}
